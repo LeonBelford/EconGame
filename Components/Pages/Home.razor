@@ -1,0 +1,16 @@
+﻿@inject NavigationManager Navigation
+@page "/"
+@RenderMode.InteractiveServer
+
+<button @onclick="@Start">
+</button>
+
+
+@code
+{
+
+void Start()
+{
+    Navigation.NavigateTo("/EconGameMain");
+}
+}

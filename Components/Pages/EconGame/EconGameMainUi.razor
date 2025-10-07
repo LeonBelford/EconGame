@@ -1,0 +1,56 @@
+@using EconGame
+@using ASPGame.Components.Pages.EconGame.Data
+@using ASPGame.Components.Pages.EconGame.Models
+
+@page "/EconGameMain"
+@rendermode InteractiveServer
+
+@if (init)
+{
+    p = EconGame.Models.Program.OnInit(p);
+}
+
+
+<PageTitle>EconGame</PageTitle>
+
+<div>
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th width="150px">Money</th>
+                <th width="150px">Income</th>
+                <th width="150px">Raw Profit</th>
+                <th width="150px">FixCost</th>
+                <th width="150px">Employee Count</th>
+                <th width="150px">Income</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>@p.Money</td>
+                <td>@p.Income</td>
+                <td>@p.RawProfit</td>
+                <td>@p.FixCost</td>
+                <td>@p.EmployeeCount</td>
+                <td>@p.Income</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+
+
+
+
+@code {
+    private EconGame.Data.Player p = new Player();
+    bool init = true;
+
+
+}
