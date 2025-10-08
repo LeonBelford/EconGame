@@ -1,8 +1,9 @@
 ﻿@inject NavigationManager Navigation
-@page "/"
+@page "/home"
 @RenderMode.InteractiveServer
 
-<button @onclick="@Start">
+<button @onclick=@Start>
+start game 
 </button>
 
 
@@ -11,6 +12,6 @@
 
 void Start()
 {
-    Navigation.NavigateTo("/EconGameMain");
+    Navigation.NavigateTo(uri: "/EconGameMain");
 }
 }

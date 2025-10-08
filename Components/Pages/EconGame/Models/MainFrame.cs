@@ -1,48 +1,52 @@
+using System.Runtime.CompilerServices;
 using ASPGame.Components.Pages.EconGame.Data;
 
 namespace ASPGame.Components.Pages.EconGame.Models
 {
     public static class Program
     {
-        public static Player OnInit(Player p)
+        public static Player CalculatePlayerValues(Player p)
         {
-            //intits some game values for game to start. 
-            // further calculations will be done in coming Methods
+            //calculates the employee cost
+            double eCost = 0;
+            double Mm = 0;
+            // p.RawProfit = 0;
+            p.FixCost = 0;
+            foreach (var e in p.EmployeesList)
+            {
+                switch (e.Special)
+                {
+                    case Employee.Specialization.Marketing:
+                        eCost += e.Selary * ((e.Level * EconGame.Data.Employee.ExpCalc(e.Exp)) * 0.80);
+                        break;
 
-            p.Money = 15000;
-            p.FixCost = 250;
+                    case Employee.Specialization.Sales:
+                        eCost += e.Selary * ((e.Level * EconGame.Data.Employee.ExpCalc(e.Exp)) * 0.95);
+                        break;
 
-            p.EmployeesList.Add(new Employee
-            {
-                Special = Employee.Specialization.Sales,
-                Level = 2,
-                Exp = Employee.Expirience.Junior,
-                Selary = 300
-            });
-            p.EmployeesList.Add(new Employee
-            {
-                Special = Employee.Specialization.Logistiks,
-                Level = 1,
-                Exp = Employee.Expirience.Junior,
-                Selary = 150
-            });
-            p.EmployeesList.Add(new Employee
-            {
-                Special = Employee.Specialization.FiBu,
-                Level = 2,
-                Exp = Employee.Expirience.Manager,
-                Selary = 350
-            });
+                    case Employee.Specialization.Logistiks:
+                        eCost += e.Selary * ((e.Level * EconGame.Data.Employee.ExpCalc(e.Exp)) * 0.700);
+                        break;
+
+                    case Employee.Specialization.FiBu:
+                        eCost += e.Selary * ((e.Level * EconGame.Data.Employee.ExpCalc(e.Exp)) * 0.75);
+                        break;
+                }
+                p.EmployeeCost = eCost;
+
+                e.MoneyMaking = e.Selary * ((e.Level * EconGame.Data.Employee.ExpCalc(e.Exp)*0.90));
+                Mm += e.MoneyMaking;
+                p.Income = Mm;
+
+            }
             p.EmployeeCount = p.EmployeesList.Count();
-            p.Income = 1500;
+            p.FixCost = p.EmployeeCost + p.FixCost + p.SocialCost;
+            p.SocialCost = p.EmployeesList.Count() * 90;
+            p.RawProfit = p.Income - p.FixCost ;
+            p.Money += p.RawProfit ;
 
             return p;
         }
-
-
-
-
-
     }
 
 
