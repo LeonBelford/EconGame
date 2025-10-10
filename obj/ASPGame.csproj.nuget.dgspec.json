@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/home/nick/C#/ASPGame/ASPGame.csproj": {}
+    "/home/nick/C#/EconGame/ASPGame.csproj": {}
   },
   "projects": {
-    "/home/nick/C#/ASPGame/ASPGame.csproj": {
+    "/home/nick/C#/EconGame/ASPGame.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/nick/C#/ASPGame/ASPGame.csproj",
+        "projectUniqueName": "/home/nick/C#/EconGame/ASPGame.csproj",
         "projectName": "ASPGame",
-        "projectPath": "/home/nick/C#/ASPGame/ASPGame.csproj",
+        "projectPath": "/home/nick/C#/EconGame/ASPGame.csproj",
         "packagesPath": "/home/nick/.nuget/packages/",
-        "outputPath": "/home/nick/C#/ASPGame/obj/",
+        "outputPath": "/home/nick/C#/EconGame/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/nick/.nuget/NuGet/NuGet.Config"
@@ -43,6 +43,22 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
