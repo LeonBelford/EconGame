@@ -4,13 +4,16 @@ using Microsoft.EntityFrameworkCore;
 using WorkingwithSQLLiteinAsp.NETCoreWebAPI.ApplicationDbContext;
 using ASPGame.Components.Pages.EconGame.Data;
 
+namespace  ASPGame.Components.Pages.EconGame.Api;
 [ApiController]
 [Route("api/[controller]/[Action]")]
-public class TodoController : ControllerBase
+
+
+public class PlayerController : ControllerBase
 {
     private readonly AppDbContext _context;
 
-    public TodoController(AppDbContext context)
+    public PlayerController(AppDbContext context)
     {
         _context = context;
     }
@@ -24,38 +27,38 @@ public class TodoController : ControllerBase
 
     // GET: api/Todo/5
     [HttpGet("{id}")]
-    public async Task<ActionResult<Player>> GetTodoItem(long id)
+    public  async Task<ActionResult<Player>> GetTodoItem(long id)
     {
-        var todoItem = await _context.P.FindAsync(id);
+        var p = await _context.P.FindAsync(id);
 
-        if (todoItem == null)
+        if (p == null)
         {
             return NotFound();
         }
 
-        return todoItem;
+        return p;
     }
 
     // POST: api/Todo
     [HttpPost]
-    public async Task<ActionResult<Player>> PostTodoItem(Player todoItem)
+    public async Task<ActionResult<Player>> PostTodoItem(Player p)
     {
-        _context.P.Add(todoItem);
+        _context.P.Add(p);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction(nameof(GetTodoItem), new { id = todoItem.Id }, todoItem);
+        return CreatedAtAction(nameof(GetTodoItem), new { id = p.Id }, p);
     }
 
     // PUT: api/Todo/5
     [HttpPut("{id}")]
-    public async Task<IActionResult> PutTodoItem(long id, Player todoItem)
+    public async Task<IActionResult> PutTodoItem(long id, Player p)
     {
-        if (id != todoItem.Id)
+        if (id != p.Id)
         {
             return BadRequest();
         }
 
-        _context.Entry(todoItem).State = EntityState.Modified;
+        _context.Entry(p).State = EntityState.Modified;
 
         try
         {
@@ -80,13 +83,13 @@ public class TodoController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteTodoItem(long id)
     {
-        var todoItem = await _context.P.FindAsync(id);
-        if (todoItem == null)
+        var p = await _context.P.FindAsync(id);
+        if (p == null)
         {
             return NotFound();
         }
 
-        _context.P.Remove(todoItem);
+        _context.P.Remove(p);
         await _context.SaveChangesAsync();
 
         return NoContent();
