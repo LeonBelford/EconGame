@@ -1,0 +1,102 @@
+@using EconGame
+@using ASPGame.Components.Pages.EconGame.Data
+@using ASPGame.Components.Pages.EconGame.Models
+
+@page "/"
+@rendermode InteractiveServer
+
+
+<PageTitle>EconGame</PageTitle>
+
+<div>
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th width="150px">Money</th>
+                <th width="150px">Income</th>
+                <th width="150px">Raw Profit</th>
+                <th width="150px">FixCost</th>
+                <th width="150px">Employee Count</th>
+                <th width="150px">Income</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>@p.Money</td>
+                <td>@p.Income</td>
+                <td>@p.RawProfit</td>
+                <td>@p.FixCost</td>
+                <td>@p.EmployeeCount</td>
+                <td>@p.Income</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div>
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th width="150px">Specialization</th>
+                <th width="150px">Expirience</th>
+                <th width="150px">Level</th>
+                <th width="150px">Selary</th>
+                <th width="150px">Profit [$]</th>
+                <th width="150px">Profit [%]</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var e in p.EmployeesList)
+            {
+                double percent = e.MoneyMaking / e.Selary;
+                <tr>
+                    <td>@e.Special</td>
+                    <td>@e.Exp</td>
+                    <td>@e.Level</td>
+                    <td>@e.Selary $</td>
+                    <td>@e.MoneyMaking $</td>
+                    <td>@percent.ToString("#.##" ) %</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+
+
+
+
+@code {
+    //private EconGame.Data.Player p = new Player();
+    private Timer? gameTimer;
+    Player p = new() { CompanyName = "Antifa GmbH" };
+
+
+
+    //this code makes sure the games updates evey 5 Sekonds
+    protected override void OnInitialized()
+    {
+        gameTimer = new Timer(GameTick, null, 0, 1000);
+        p = EconGame.Models.InitGameValues.OnInit(p);
+    }
+
+    private async void GameTick(object? state)
+    {
+        // Spiel-Update-Logik
+        await InvokeAsync(StateHasChanged);
+        p = EconGame.Models.Program.CalculatePlayerValues(p);
+    }
+
+    public void Dispose()
+    {
+        gameTimer?.Dispose();
+    }
+
+}

@@ -1,12 +1,15 @@
+using ASPGame.Components.Pages.EconGame.Data;
 using Microsoft.EntityFrameworkCore;
+using WorkingwithSQLLiteinAsp.NETCoreWebAPI;
 
-namespace ASPGame.Components.Pages.EconGame
+namespace WorkingwithSQLLiteinAsp.NETCoreWebAPI.ApplicationDbContext
 {
-    public class DatabaseContext : DbContext
+    public class AppDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
-            optionsBuilder.UseSqlite("Filename=MyDatabase.db");
+            
         }
+        public DbSet<Player> P { get; set; }
     }
 }

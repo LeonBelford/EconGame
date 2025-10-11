@@ -1,19 +1,33 @@
-using Microsoft.EntityFrameworkCore
+using Microsoft.EntityFrameworkCore;
+using WorkingwithSQLLiteinAsp.NETCoreWebAPI.ApplicationDbContext;
+using ASPGame.Components;
+using Microsoft.OpenApi.Models;
+using Microsoft.EntityFrameworkCore.Sqlite;
 ;
 
-using ASPGame.Components;
-using ASPGame.Components.Pages.EconGame;
 
 var builder = WebApplication.CreateBuilder(args);
-
+var configuration = builder.Configuration;
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-builder.Services.AddDbContext<DatabaseContext>(options =>
+
+
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+        options.UseSqlite(configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddControllers();
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
+builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddSwaggerGen(c =>
 {
-    options.UseSqlite(
-        builder.Configuration.GetConnectionString("DefaultConnection"));
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Working with SQLLite In Asp.net Core Web API", Version = "v1" });
+
 });
+
 
 var app = builder.Build();
 

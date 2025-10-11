@@ -1,9 +1,12 @@
+using System.ComponentModel.DataAnnotations;
 using System.Security.Cryptography.X509Certificates;
 
 namespace ASPGame.Components.Pages.EconGame.Data
 {
     public class Employee
     {
+        [Key]
+        public int Id { get; set; }
         public Specialization Special { get; set; }
         public Expirience Exp { get; set; }
         public int Level { get; set; }

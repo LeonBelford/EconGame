@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ASPGame")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+679e518bb8c7ec8b8dcd8d27f0e6d3b33031de8b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b2add1a980f42c3184b63181bc22460316a02375")]
 [assembly: System.Reflection.AssemblyProductAttribute("ASPGame")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ASPGame")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

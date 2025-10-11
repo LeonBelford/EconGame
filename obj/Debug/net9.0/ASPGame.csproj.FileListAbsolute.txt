@@ -280,3 +280,8 @@
 /home/nick/C#/EconGame/bin/Debug/net9.0/runtimes/win-arm64/native/e_sqlite3.dll
 /home/nick/C#/EconGame/bin/Debug/net9.0/runtimes/win-x64/native/e_sqlite3.dll
 /home/nick/C#/EconGame/bin/Debug/net9.0/runtimes/win-x86/native/e_sqlite3.dll
+/home/nick/C#/EconGame/obj/Debug/net9.0/ASPGame.MvcApplicationPartsAssemblyInfo.cs
+/home/nick/C#/EconGame/bin/Debug/net9.0/Microsoft.OpenApi.dll
+/home/nick/C#/EconGame/bin/Debug/net9.0/Swashbuckle.AspNetCore.Swagger.dll
+/home/nick/C#/EconGame/bin/Debug/net9.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/home/nick/C#/EconGame/bin/Debug/net9.0/Swashbuckle.AspNetCore.SwaggerUI.dll
